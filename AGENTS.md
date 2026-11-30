@@ -18,6 +18,7 @@ Run all of these before you call a change done. CI requires them.
 cargo fmt --all --check
 cargo clippy --workspace --tests -- -D warnings
 cargo test --workspace
+cargo deny check advisories bans licenses sources   # needs cargo-deny
 cargo run -p codegen   # needs protoc; must leave the generated files unchanged
 ```
 

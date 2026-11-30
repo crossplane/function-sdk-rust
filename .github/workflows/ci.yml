@@ -52,3 +52,16 @@ jobs:
           repo-token: ${{ secrets.GITHUB_TOKEN }}
       - run: cargo run -p codegen
       - run: git diff --exit-code -- 'sdk/src/generated/*.rs' 'sdk/tests/generated/*.rs'
+
+  # cargo-deny over Cargo.lock, with deny.toml as the policy: an advisory
+  # against a pinned crate, a license outside the allowlist or a crate from
+  # an unknown source fails the pull request.
+  deny:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: EmbarkStudios/cargo-deny-action@81891abc19297b21343b15ef67dc61e4aea74fda # v2.1.4
+        with:
+          command: check advisories bans licenses sources
