@@ -26,15 +26,31 @@ ignore = [
 
 [licenses]
 version = 2
-# Every license here is Apache-2.0 or on the CNCF allowlist license policy
-# (cncf/foundation, policies-guidance/allowed-third-party-license-policy.md),
-# a subset of it that the dependency graph uses today. A crate under another
-# license fails the run until it is added deliberately.
+confidence-threshold = 0.93
+# The allowlist is the CNCF allowlist license policy
+# (cncf/foundation, policies-guidance/allowed-third-party-license-policy.md)
+# plus Apache-2.0, so not every entry is in use. A crate under another
+# license needs a CNCF exception (https://exceptions.cncf.io/) before it is
+# listed under `exceptions`.
+unused-allowed-license = "allow"
 allow = [
     "Apache-2.0",
+    "0BSD",
+    "BSD-2-Clause",
+    "BSD-2-Clause-FreeBSD",
     "BSD-3-Clause",
     "ISC",
     "MIT",
+    "MIT-0",
+    "OpenSSL",
+    "OpenSSL-standalone",
+    "PostgreSQL",
+    "PSF-2.0",
+    "Python-2.0",
+    "Python-2.0.1",
+    "SSLeay-standalone",
+    "UPL-1.0",
+    "X11",
     "Zlib",
 ]
 # Unicode-3.0 is not on the CNCF allowlist. unicode-ident (license
@@ -45,7 +61,6 @@ allow = [
 exceptions = [
     { crate = "unicode-ident", allow = ["Unicode-3.0"] },
 ]
-confidence-threshold = 0.8
 
 [bans]
 multiple-versions = "warn"
