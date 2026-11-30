@@ -27,6 +27,9 @@ cargo clippy --workspace --tests -- -D warnings
 # Run tests.
 cargo test --workspace
 
+# Check advisories, licenses, bans and sources (needs cargo-deny).
+cargo deny check advisories bans licenses sources
+
 # Regenerate sdk/src/generated from the vendored proto.
 cargo run -p codegen
 ```
